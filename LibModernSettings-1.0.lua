@@ -1,5 +1,5 @@
 local addonName = ...
-local MAJOR, MINOR = "LibModernSettings-1.0", 14
+local MAJOR, MINOR = "LibModernSettings-1.0", 15
 local lib = LibStub:NewLibrary(MAJOR, MINOR)
 
 if not lib then return end

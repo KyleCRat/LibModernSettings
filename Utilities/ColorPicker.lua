@@ -1,4 +1,4 @@
-local MAJOR, MINOR = "LibModernSettings-1.0", 14
+local MAJOR, MINOR = "LibModernSettings-1.0", 15
 local lib = LibStub(MAJOR, true)
 
 if

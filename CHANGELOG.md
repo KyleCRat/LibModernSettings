@@ -12,10 +12,17 @@
   areas. Content margins change without moving the scrollbar or replacing
   native widgets and views.
 
+### Fixed
+
+- Flash messages use the public `DIALOG` layer while their owner's frame strata
+  is restricted on Retail 12.1.7. They resume following the owner's strata as
+  soon as it is public and continue to track readable frame-level changes.
+
 ### Upgrade Notes
 
-- The development implementation uses LibStub MINOR 14 in the existing API
-  family so older embeds cannot mask the new picker and padding methods.
+- LibStub MINOR 15 supersedes the untagged MINOR 14 already embedded by AirChat.
+  The `LibModernSettings-1.0` API family includes the gradient picker, scroll
+  padding and flash fix in either load order.
 
 ## [1.12.0] - 2026-10-29
 

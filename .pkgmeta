@@ -12,5 +12,6 @@ ignore:
     - tests
     - tools
     - TODO.md
+    - docs/120107_UPGRADE.md
     - Media/Textures/common-button-tertiary-square-mask.afphoto
     - Media/Textures/common-header-tab/common-header-tab-atlas.afphoto

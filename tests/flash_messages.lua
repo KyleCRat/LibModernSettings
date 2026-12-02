@@ -1,6 +1,7 @@
 return function(lib, makeFrame, inputState)
     dofile("Utilities/FlashMessages.lua")
 
+    local secret = inputState.secretValue
     local owner = makeFrame("Frame")
     owner:SetSize(500, 300)
     owner:SetFrameStrata("DIALOG")
@@ -30,6 +31,44 @@ return function(lib, makeFrame, inputState)
     assert(not pcall(function()
         stack:Show("Unknown", "other")
     end))
+
+    do
+        local setStrata = stack.frame.SetFrameStrata
+
+        function stack.frame:SetFrameStrata(strata)
+            assert(not issecretvalue(strata), "cannot apply a secret strata")
+            setStrata(self, strata)
+        end
+
+        owner.strata = secret
+        local notice = stack:Show("Restricted owner")
+        assert(
+            stack.frame:IsShown() and stack.frame:GetFrameStrata() == "DIALOG"
+        )
+        assert(stack.strata == "DIALOG" and stack.frame:GetFrameLevel() == 50)
+
+        owner:SetFrameStrata("HIGH")
+        advance(0)
+        assert(stack.frame:GetFrameStrata() == "HIGH")
+
+        owner.strata = secret
+        owner:SetFrameLevel(45)
+        advance(0)
+        advance(0)
+        assert(stack.strata == "DIALOG" and stack.frame:GetFrameLevel() == 65)
+        assert(stack:Dismiss(notice) and not stack.frame:IsShown())
+
+        owner.frameLevel = secret
+        owner:SetFrameStrata("FULLSCREEN")
+        stack:Show("Public strata, restricted level")
+        assert(stack.frame:GetFrameStrata() == "FULLSCREEN")
+        assert(stack.frame:GetFrameLevel() == 65)
+        owner:SetFrameLevel(30)
+        advance(0)
+        assert(stack.frame:GetFrameLevel() == 50)
+        stack:Clear()
+        owner:SetFrameStrata("DIALOG")
+    end
 
     local height = owner:GetHeight()
     local focused = inputState.keyboardFocus
@@ -291,10 +330,15 @@ return function(lib, makeFrame, inputState)
     assert(stack:Show("Hidden owner") == nil and #stack.messages == 0)
     owner:Show()
     stack:Show("Shown again")
+    -- MINOR 14 could leave both cache entries set after a rejected strata write.
+    owner:SetFrameLevel(55)
+    stack.strata, stack.level = secret, 75
     local prototype = lib._flashMessagesPrototype
     lib._loadedModules["Utilities/FlashMessages"] = nil
     dofile("Utilities/FlashMessages.lua")
     assert(lib._flashMessagesPrototype == prototype)
+    advance(0)
+    assert(stack.strata == "DIALOG" and stack.frame:GetFrameLevel() == 75)
     advance(3)
     assert(
         #stack.messages == 0,

@@ -7,7 +7,7 @@ behavior, and optional canvas layout and table geometry. The consuming addon con
 SavedVariables, category registration, page composition, and runtime callbacks.
 
 Release `1.12.0` uses the `LibModernSettings-1.0` API family with LibStub MINOR `13`.
-The unreleased development implementation uses MINOR `14`.
+The Retail 12.1.7 release candidate uses MINOR `15` in the same family.
 
 ## Embedding
 
@@ -515,9 +515,11 @@ and lighter matching text.
 Messages stack downward below the owner, newest last. If the stack will not fit
 below it, it sits directly above the owner, with the newest message closest to
 the frame. It stays horizontally aligned and clamped inside the screen edges.
-The overlay follows movement and effective
-scale and escapes scroll clipping. Hiding the owner clears its messages; call
-`Clear()` when switching the data being edited without hiding the owner.
+The overlay follows the owner's movement and effective scale and escapes scroll
+clipping. It uses the owner's frame strata when public and `DIALOG` while the
+strata is restricted. It tracks 20 levels above the owner whenever the frame
+level is public. Hiding the owner clears its messages. Call `Clear()` when
+switching the data being edited without hiding the owner.
 
 Options are `width` (360 owner UI units), `duration` (6 seconds before fading),
 `fadeDuration` (0.35 seconds), and `maxMessages` (4). Repeated message/state pairs

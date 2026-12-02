@@ -44,6 +44,7 @@ local mouseButtonDown = false
 local deferredCallbacks = {}
 local inputState = {
     inCombat = false,
+    secretValue = {},
     modifiers = {
         shift = false,
         control = false,
@@ -51,6 +52,10 @@ local inputState = {
         meta = false,
     },
 }
+
+function issecretvalue(value)
+    return rawequal(value, inputState.secretValue)
+end
 
 function InCombatLockdown()
     return inputState.inCombat

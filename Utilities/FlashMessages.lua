@@ -1,4 +1,4 @@
-local MAJOR, MINOR = "LibModernSettings-1.0", 14
+local MAJOR, MINOR = "LibModernSettings-1.0", 15
 local lib = LibStub(MAJOR, true)
 
 if
@@ -200,12 +200,24 @@ function Stack:_Position()
     end
 
     local strata = owner:GetFrameStrata()
-    local level = owner:GetFrameLevel() + 20
 
-    if self.strata ~= strata or self.level ~= level then
-        self.strata, self.level = strata, level
+    if issecretvalue(strata) then strata = "DIALOG" end
+
+    -- Older embeds cached both values before either setter succeeded.
+    if issecretvalue(self.strata) or self.strata ~= strata then
         self.frame:SetFrameStrata(strata)
+        self.strata = strata
+        self.level = nil
+    end
+
+    local level = owner:GetFrameLevel()
+
+    if issecretvalue(level) then return end
+
+    level = level + 20
+    if self.level ~= level then
         self.frame:SetFrameLevel(level)
+        self.level = level
     end
 end
 
